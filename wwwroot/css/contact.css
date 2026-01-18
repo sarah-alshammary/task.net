@@ -1,0 +1,19 @@
+﻿.contact-page {
+    max-width: 600px;
+}
+
+    .contact-page h2 {
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+.contact-form {
+    background-color: #f8f9fa;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.send-btn {
+    width: 100%;
+    font-weight: bold;
+}

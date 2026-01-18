@@ -1,0 +1,16 @@
+﻿.login-page {
+    background-color: #f5f6f8;
+}
+
+.login-card {
+    width: 22rem;
+    border-radius: 10px;
+}
+
+    .login-card h4 {
+        font-weight: bold;
+    }
+
+.login-btn {
+    font-weight: bold;
+}

@@ -1,0 +1,137 @@
+﻿
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>لوحة التحكم - TradeCircle</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --primary-color: #0d6efd;
+            --dark-bg: #212529;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styling */
+        #sidebar-wrapper {
+            min-height: 100vh;
+            width: var(--sidebar-width);
+            margin-right: calc(var(--sidebar-width) * -1);
+            transition: margin 0.25s ease-out;
+            background: var(--dark-bg);
+            z-index: 1000;
+        }
+
+            #sidebar-wrapper .sidebar-heading {
+                padding: 1.5rem 1.25rem;
+                font-size: 1.2rem;
+                font-weight: bold;
+                color: white;
+                border-bottom: 1px solid #3d4146;
+            }
+
+            #sidebar-wrapper .list-group {
+                width: var(--sidebar-width);
+            }
+
+        .list-group-item {
+            background: transparent;
+            color: #adb5bd;
+            border: none;
+            padding: 12px 20px;
+            transition: 0.3s;
+        }
+
+            .list-group-item:hover, .list-group-item.active {
+                background: #343a40;
+                color: #fff;
+            }
+
+            .list-group-item i {
+                margin-left: 10px;
+                width: 20px;
+                text-align: center;
+            }
+
+        /* Page Content Styling */
+        #page-content-wrapper {
+            min-width: 100vw;
+        }
+
+        #wrapper.toggled #sidebar-wrapper {
+            margin-right: 0;
+        }
+
+        /* Top Navbar */
+        .admin-navbar {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+
+        }
+    </style>
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+
+    <div class="d-flex" id="wrapper">
+        <div id="sidebar-wrapper">
+            <div class="sidebar-heading text-center">
+                <i class="fa-solid fa-circle-nodes me-2"></i> TradeCircle
+            </div>
+            <div class="list-group list-group-flush mt-3">
+                <a asp-controller="AdminController1" asp-action="signin" class="list-group-item list-group-item-action">
+                    <i class="fa-solid fa-hand-holding-dollar"></i> signin 
+                </a>
+                <a asp-controller="AdminController1" asp-action="signup" class="list-group-item list-group-item-action">
+                    <i class="fa-solid fa-briefcase"></i> signup 
+                </a>
+                <a asp-controller="AdminController1" asp-action="profile" class="list-group-item list-group-item-action">
+                    <i class="fa-solid fa-briefcase"></i> profile
+                </a>
+                
+            </div>
+        </div>
+
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg admin-navbar px-4 py-3">
+                <div class="container-fluid">
+                    <button class="btn btn-outline-primary" id="menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+
+                </div>
+            </nav>
+
+            <div class="container-fluid p-4">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // كود التحكم في إظهار وإخفاء السايد بار
+        $("#menu-toggle").click(function(e) {
+            e.preventDefault();
+            $("#wrapper").toggleClass("toggled");
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
